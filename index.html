@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flight 4.0.4 – Symbol Grid</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+  
+    @font-face {
+      font-family: "MokotoRegular";
+      src: url("mokotoregular.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "MokotoGlitch";
+      src: url("mokotoregularglitchmark.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "MokotoOutline";
+      src: url("mokoto-mokoto-regular-glitch-mark-outline-400.ttf") format("truetype");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 1;
+      padding: 1;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    
+<section class="screen active" id="screen-ready">
+  <div class="ready-top">
+  </div>
+
+  <div class="ready-center">
+    <div class="ready-word">FLIGHT</div>
+    <div class="ready-word">4.0.4</div>
+    <div class="ready-word">DECODER</div>
+
+    <div class="menu-list">
+      <span class="menu-item" data-screen="screen-grid">Start Game</span>
+      <span class="menu-item" data-screen="screen-info">How to Play</span>
+      <span class="menu-item" data-screen="screen-about">About</span>
+    </div>
+  </div>
+
+  
+</section>
+
+<!-- HOW TO PLAY -->
+<section class="screen" id="screen-info">
+  <div class="ready-top">
+    <span class="menu-item" data-screen="screen-ready">&lt;&lt;&lt; BACK</span>
+  </div>
+
+  <div class="ready-center">
+    <div class="ready-word">HOW TO PLAY</div>
+
+    <div class="howto-box">
+      <p class="howto-text">
+       This is a symbol decoder game and it's up to you to help the analyst recover the code
+      </p>
+
+      <ol class="howto-list">
+        <li>Tap a symbol in the grid.</li>
+        <li>The hidden number appears for <strong>1 second</strong>.</li>
+        <li>When the time is up, the symbol comes back. The number disappears.</li>
+      </ol>
+
+      <p class="howto-text">
+        You will need this to form the correct formation of numbers to proceed to the next minigame.
+      </p>
+    </div>
+
+    <span class="menu-item howto-start" data-screen="screen-grid">
+      Start Game &gt;&gt;&gt;
+    </span>
+  </div>
+
+</section>
+
+
+
+<!-- ABOUT -->
+<section class="screen" id="screen-about">
+  <div class="ready-top">
+    <span class="menu-item" data-screen="screen-ready">&lt;&lt;&lt; BACK</span>
+  </div>
+
+  <div class="ready-center">
+    <div class="ready-word">ABOUT THIS GAME</div>
+
+    <div class="howto-box">
+      <p class="howto-text">
+        Flight 4.0.4 Decoder is part of an immersive cybersecurity training project
+        created with small and medium-sized businesses in mind.
+      </p>
+
+      <p class="howto-text">
+        Instead of long presentations, this game lets employees <strong>practise
+        making decisions</strong> in a safe, playful way. By linking strange symbols
+        to numbers, players get used to slowing down, paying attention, and
+        thinking before they click.
+      </p>
+
+      <p class="howto-text">
+        The game sits alongside other training tools to
+        help people understand how everyday actions can protect data, reduce
+        risks like phishing and scams, and build a safer digital workplace.
+      </p>
+    </div>
+  </div>
+
+  <div class="ready-bottom">CYBERSECURITY TRAINING</div>
+</section>
+
+
+
+<section class="screen" id="screen-grid">
+  <div class="grid-header">
+    <span class="menu-item" data-screen="screen-ready">&lt;&lt;&lt; BACK</span>
+  </div>
+  <div class="grid-spacer"></div>
+  <div class="grid-wrapper">
+    <div class="symbol-grid" id="symbol-grid"></div>
+  </div>
+  <div class="grid-footer">FLIGHT 4.0.4</div>
+</section>
+
+  </div>
+
+  <script>
+
+  const tiles = [
+    { symbol: "1.png", numberImg: "number0.png" },
+    { symbol: "2.png", numberImg: "number1.png" },
+    { symbol: "3.png", numberImg: "number2.png" },
+    { symbol: "4.png", numberImg: "number3.png" },
+    { symbol: "5.png", numberImg: "number4.png" },
+    { symbol: "6.png", numberImg: "number5.png" },
+    { symbol: "7.png", numberImg: "number6.png" },
+    { symbol: "8.png", numberImg: "number7.png" },
+    { symbol: "9.png", numberImg: "number8.png" },
+    { symbol: "0.png", numberImg: "number9.png" }
+  ];
+
+  const screens = document.querySelectorAll(".screen");
+  const gridEl  = document.getElementById("symbol-grid");
+
+  function showScreen(id) {
+    screens.forEach(s => s.classList.toggle("active", s.id === id));
+  }
+
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-screen]");
+    if (btn) showScreen(btn.dataset.screen);
+  });
+
+
+  tiles.forEach((tile, i) => {
+    const btn = document.createElement("button");
+    btn.className = "symbol";
+    btn.dataset.i = i;
+
+    const img = document.createElement("img");
+    img.src = tile.symbol;
+    btn.appendChild(img);
+
+    tile.img = img;
+    tile.tid = null;
+    gridEl.appendChild(btn);
+  });
+
+  
+  gridEl.addEventListener("click", e => {
+    const btn = e.target.closest(".symbol");
+    if (!btn) return;
+
+    const t = tiles[btn.dataset.i];
+    if (!t) return;
+
+    if (t.tid) clearTimeout(t.tid);
+
+    t.img.src = t.numberImg;
+    t.tid = setTimeout(() => {
+      t.img.src = t.symbol;
+      t.tid = null;
+    }, 500);
+  });
+
+  </script>
+
+</body>
+</html>
